@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:clipChildren="false">
+
+    <!-- ================= TOP BAR ================= -->
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="78dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="28dp"
+        android:src="@drawable/hostel_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/app_logo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ================= DECORATION ================= -->
+
+    <ImageView
+        android:id="@+id/ivCloudLeft"
+        android:layout_width="145dp"
+        android:layout_height="55dp"
+        android:layout_marginStart="72dp"
+        android:layout_marginTop="128dp"
+        android:src="@drawable/cloud"
+        android:alpha="0.75"
+        android:contentDescription="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivCloudRight"
+        android:layout_width="145dp"
+        android:layout_height="55dp"
+        android:layout_marginEnd="78dp"
+        android:layout_marginTop="126dp"
+        android:src="@drawable/cloud"
+        android:alpha="0.75"
+        android:contentDescription="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivDotsLeft"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="218dp"
+        android:src="@drawable/dots"
+        android:alpha="0.65"
+        android:contentDescription="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivDotsRight"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="118dp"
+        android:src="@drawable/dots"
+        android:alpha="0.65"
+        android:contentDescription="@null"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ivBird"
+        android:layout_width="28dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="208dp"
+        android:src="@drawable/bird"
+        android:contentDescription="@null"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ================= HERO IMAGE ================= -->
+    <!-- Building + phone dashboard + person are one separate transparent PNG.
+         All text below remains native XML text. -->
+
+    <ImageView
+        android:id="@+id/ivHero"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="205dp"
+        android:src="@drawable/hero_management"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/management_illustration"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintDimensionRatio="815:600"
+        app:layout_constraintWidth_percent="0.96" />
+
+    <!-- ================= PAGE INDICATORS ================= -->
+
+    <LinearLayout
+        android:id="@+id/pageIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/ivHero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <View
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/dot_selected" />
+
+        <View
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/dot_empty" />
+
+        <View
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/dot_empty" />
+    </LinearLayout>
+
+    <!-- ================= TEXT ================= -->
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="@string/management_title"
+        android:textColor="@color/navy"
+        android:textSize="31sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:lineSpacingExtra="3dp"
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/pageIndicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="@string/management_description"
+        android:textColor="@color/text_secondary"
+        android:textSize="17sp"
+        android:fontFamily="sans-serif"
+        android:lineSpacingExtra="7dp"
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= ACTION BUTTONS ================= -->
+
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginStart="34dp"
+        android:layout_marginEnd="34dp"
+        android:layout_marginTop="28dp"
+        android:text="@string/next_arrow"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:background="@drawable/button_primary"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        app:layout_constraintTop_toBottomOf="@id/tvDescription"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= BOTTOM WAVE ================= -->
+
+    <ImageView
+        android:id="@+id/ivBottomWave"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:src="@drawable/bottom_wave"
+        android:scaleType="fitXY"
+        android:contentDescription="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
