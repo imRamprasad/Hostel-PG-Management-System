@@ -42,10 +42,72 @@
     <string name="forgot_password">Forgot Password?</string>
     <string name="login_arrow">Login →</string>
     <string name="or">OR</string>
-    <string name="google">Google</string>
-    <string name="google_sign_in">Continue with Google</string>
-    <string name="mobile_sign_in">Continue with Mobile Number</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="continue_mobile">Continue with Mobile Number</string>
     <string name="secure_protected">Secure &amp; Protected</string>
     <string name="login_security_description">Your data is safe and encrypted with industry-standard security.</string>
     <string name="create_owner_account">Don’t have an account? Create Owner Account</string>
+    <string name="owner_registration">Owner Registration</string>
+    <string name="create_owner_account_title">Create Owner Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="enter_full_name">Enter your full name</string>
+    <string name="email_address">Email Address</string>
+    <string name="enter_email">Enter your email</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="enter_mobile">Enter your mobile number</string>
+    <string name="create_password">Create Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="confirm_your_password">Confirm your password</string>
+    <string name="terms_text">I agree to the Terms &amp; Conditions and Privacy Policy</string>
+    <string name="send_otp">Send OTP →</string>
+    <string name="already_account">Already have an account? Login</string>
+
+
+    <string name="success">Success</string>
+    <string name="login_successful">Login Successful!</string>
+    <string name="success_description">You have successfully logged in to your owner account.</string>
+    <string name="user_name">B Ramprasad</string>
+    <string name="user_phone">+91 98765 43210</string>
+    <string name="verified">✓ Verified</string>
+    <string name="secure_login">Secure Login</string>
+    <string name="secure_login_description">Your account is protected with secure authentication.</string>
+    <string name="go_dashboard">▦ Go to Dashboard →</string>
+    <string name="account_settings">⚙ Account Settings</string>
+
+
+    <string name="property_location">Property Location</string>
+    <string name="location_subtitle">Set the exact location of your property</string>
+    <string name="location">Location</string>
+    <string name="details">Details</string>
+    <string name="documents">Documents</string>
+    <string name="review">Review</string>
+    <string name="property_map">Property map</string>
+    <string name="mark_property">Mark your property location</string>
+    <string name="move_pin">Move the pin to your exact property location on the map.</string>
+    <string name="location_warning">Ensure the pin is placed on the exact location for accurate verification.</string>
+    <string name="use_current_location">Use Current Location</string>
+    <string name="move_pin_manually">Move Pin Manually</string>
+    <string name="next">Next</string>
+
+    <string name="property_address">Property Address</string>
+    <string name="address_subtitle">Enter the address details of your property</string>
+
+    <string name="property_business_name">Property / Business Name</string>
+    <string name="property_name_hint">Enter property or business name</string>
+    <string name="address">Address</string>
+    <string name="address_hint">Enter complete address</string>
+    <string name="landmark">Landmark (Optional)</string>
+    <string name="landmark_hint">Enter nearby landmark</string>
+    <string name="pincode">Pincode</string>
+    <string name="pincode_hint">Enter pincode</string>
+    <string name="state">State</string>
+    <string name="select_state">Select state</string>
+    <string name="district">District</string>
+    <string name="select_district">Select district</string>
+    <string name="city_town">City / Town</string>
+    <string name="city_hint">Enter city or town</string>
+    <string name="correct_address">Please enter the correct address</string>
+    <string name="address_usage">This will be used for verification and to help users find your property easily.</string>
+    <string name="logout">⇥ Logout</string>
 </resources>
+

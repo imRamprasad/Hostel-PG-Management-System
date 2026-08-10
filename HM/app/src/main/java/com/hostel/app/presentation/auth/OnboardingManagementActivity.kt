@@ -1,4 +1,4 @@
-package com.hostel.app.ui.onboarding
+package com.hostel.app.presentation.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -12,11 +12,8 @@ class OnboardingManagementActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_onboarding_management)
 
-        val btnNext = findViewById<Button>(R.id.btnNext)
-
-        btnNext.setOnClickListener {
-            val intent = Intent(this, OnboardingResidentActivity::class.java)
-            startActivity(intent)
+        findViewById<Button>(R.id.btnNext).setOnClickListener {
+            startActivity(Intent(this, OnboardingResidentActivity::class.java))
         }
     }
 }

@@ -7,4 +7,8 @@
     <color name="text_secondary">#4B5574</color>
     <color name="input_hint">#687AA7</color>
     <color name="divider">#B8C9EA</color>
+    <color name="near_black">#10152F</color>
+    <color name="green">#00C853</color>
+    <color name="or_divider">#E0E3EA</color>
+    <color name="or_text">#525867</color>
 </resources>

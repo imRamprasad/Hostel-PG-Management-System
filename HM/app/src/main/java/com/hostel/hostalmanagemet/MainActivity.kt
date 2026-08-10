@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.hostel.app.presentation.auth.LoginActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,7 +18,7 @@ class MainActivity : AppCompatActivity() {
             val sharedPref = getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
             sharedPref.edit().putBoolean("is_logged_in", false).apply()
             
-            startActivity(Intent(this, com.hostel.app.ui.auth.LoginActivity::class.java))
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
     }

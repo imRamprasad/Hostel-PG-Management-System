@@ -1,15 +1,13 @@
-package com.hostel.app.ui.role
+package com.hostel.app.presentation.auth
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import com.hostel.hostalmanagemet.R
-import com.hostel.hostalmanagemet.MainActivity
 
 class RoleSelectionActivity : AppCompatActivity() {
 
@@ -29,26 +27,19 @@ class RoleSelectionActivity : AppCompatActivity() {
         cards = listOf(cardOwner, cardWarden, cardResident, cardSecurity)
         roleKeys = listOf("OWNER", "WARDEN", "RESIDENT", "SECURITY")
 
-        val btnContinue = findViewById<Button>(R.id.btnContinue)
-
         cards.forEachIndexed { index, card ->
             card.setOnClickListener {
-                selectRole(roleKeys[index])
+                selectedRole = roleKeys[index]
+                updateUi()
             }
         }
 
-        btnContinue.setOnClickListener {
+        findViewById<Button>(R.id.btnContinue).setOnClickListener {
             if (selectedRole != null) {
                 saveRoleAndContinue()
             }
         }
         
-        // Initial state: nothing selected (or Owner if you prefer)
-        updateUi()
-    }
-
-    private fun selectRole(role: String) {
-        selectedRole = role
         updateUi()
     }
 
@@ -56,29 +47,15 @@ class RoleSelectionActivity : AppCompatActivity() {
         cards.forEachIndexed { index, card ->
             val isSelected = roleKeys[index] == selectedRole
             val layout = card.getChildAt(0) as? LinearLayout
-            
-            if (isSelected) {
-                layout?.setBackgroundResource(R.drawable.card_owner_selected)
-                // If there's a checkmark FrameLayout, we could show it here.
-                // Currently only Owner has it in XML.
-            } else {
-                layout?.setBackgroundResource(R.drawable.card_default)
-            }
+            layout?.setBackgroundResource(if (isSelected) R.drawable.card_owner_selected else R.drawable.card_default)
         }
     }
 
     private fun saveRoleAndContinue() {
         val sharedPref = getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
-        with(sharedPref.edit()) {
-            putString("selected_role", selectedRole)
-            putBoolean("is_first_launch", false)
-            apply()
-        }
+        sharedPref.edit().putString("selected_role", selectedRole).putBoolean("is_first_launch", false).apply()
 
-        // Navigate to LoginActivity after role selection
-        val intent = Intent(this, com.hostel.app.ui.auth.LoginActivity::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        startActivity(intent)
+        startActivity(Intent(this, LoginActivity::class.java))
         finish()
     }
 }

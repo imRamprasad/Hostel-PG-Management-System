@@ -1,4 +1,4 @@
-package com.hostel.app.ui.auth
+package com.hostel.app.presentation.auth
 
 import android.content.Context
 import android.content.Intent
@@ -25,29 +25,22 @@ class LoginActivity : AppCompatActivity() {
         val sharedPref = getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
         val selectedRole = sharedPref.getString("selected_role", "RESIDENT") ?: "RESIDENT"
 
-        // UI Components
         val tvRoleTitle = findViewById<TextView>(R.id.tvRoleTitle)
         val tvSubtitle = findViewById<TextView>(R.id.tvSubtitle)
         val tvCreateAccount = findViewById<TextView>(R.id.tvCreateAccount)
         val ivLoginHero = findViewById<ImageView>(R.id.ivLoginHero)
-        val btnBack = findViewById<ImageButton>(R.id.btnBack)
-        val btnLanguage = findViewById<View>(R.id.btnLanguage)
-        val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnTogglePassword = findViewById<ImageButton>(R.id.btnTogglePassword)
-        val btnLogin = findViewById<Button>(R.id.btnLogin)
-        val btnGoogle = findViewById<View>(R.id.btnGoogle)
-        val btnMobile = findViewById<View>(R.id.btnMobile)
-        val tvForgotPassword = findViewById<TextView>(R.id.tvForgotPassword)
-        val tvChangeRole = findViewById<TextView>(R.id.tvChangeRole)
+        val btnRegister = findViewById<Button>(R.id.btnRegister)
 
-        // Set UI based on role
-        tvRoleTitle.text = when(selectedRole) {
-            "OWNER" -> "Owner Login"
-            "WARDEN" -> "Warden Login"
-            "RESIDENT" -> "Resident Login"
-            "SECURITY" -> "Security Login"
-            else -> "User Login"
+        tvRoleTitle.text = "$selectedRole Login"
+
+        if (selectedRole == "OWNER") {
+            btnRegister.visibility = View.VISIBLE
+            tvCreateAccount.visibility = View.GONE
+        } else {
+            btnRegister.visibility = View.GONE
+            tvCreateAccount.visibility = View.VISIBLE
         }
         
         when(selectedRole) {
@@ -73,43 +66,43 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        // Logic
-        btnBack.setOnClickListener {
-            startActivity(Intent(this, com.hostel.app.ui.role.RoleSelectionActivity::class.java))
+        findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
+            startActivity(Intent(this, RoleSelectionActivity::class.java))
             finish()
         }
 
         btnTogglePassword.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
-            if (isPasswordVisible) {
-                etPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                btnTogglePassword.setImageResource(R.drawable.ic_eye) // Replace with ic_eye_off if available
-            } else {
-                etPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                btnTogglePassword.setImageResource(R.drawable.ic_eye)
-            }
+            etPassword.inputType = if (isPasswordVisible) 
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD 
+            else 
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             etPassword.setSelection(etPassword.text.length)
         }
 
-        btnLogin.setOnClickListener {
-            // Simulate successful login
+        findViewById<Button>(R.id.btnLogin).setOnClickListener {
             sharedPref.edit().putBoolean("is_logged_in", true).apply()
-            val intent = Intent(this, MainActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
+            startActivity(Intent(this, LoginSuccessActivity::class.java))
             finish()
         }
 
-        tvChangeRole.setOnClickListener {
-            startActivity(Intent(this, com.hostel.app.ui.role.RoleSelectionActivity::class.java))
-            finish()
+        findViewById<View>(R.id.btnMobile).setOnClickListener {
+            startActivity(Intent(this, MobileLoginActivity::class.java))
         }
 
-        // Feature placeholders
-        btnGoogle.setOnClickListener { /* Google Auth */ }
-        btnMobile.setOnClickListener { /* Mobile Auth */ }
-        btnLanguage.setOnClickListener { /* Language Dialog */ }
-        tvForgotPassword.setOnClickListener { /* Forgot Pwd */ }
-        tvCreateAccount.setOnClickListener { /* Registration */ }
+        btnRegister.setOnClickListener {
+            startActivity(Intent(this, OwnerRegistrationActivity::class.java))
+        }
+
+        tvCreateAccount.setOnClickListener {
+            if (selectedRole == "OWNER") {
+                startActivity(Intent(this, OwnerRegistrationActivity::class.java))
+            }
+        }
+
+        findViewById<TextView>(R.id.tvChangeRole).setOnClickListener {
+            startActivity(Intent(this, RoleSelectionActivity::class.java))
+            finish()
+        }
     }
 }

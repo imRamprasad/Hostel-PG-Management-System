@@ -11,8 +11,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.HostalManagemet">
+
         <activity
-            android:name=".SplashActivity"
+            android:name="com.hostel.app.presentation.splash.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet">
@@ -23,27 +24,62 @@
         </activity>
 
         <activity
-            android:name="com.hostel.app.ui.onboarding.OnboardingManagementActivity"
+            android:name="com.hostel.app.presentation.auth.OnboardingManagementActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
         <activity
-            android:name="com.hostel.app.ui.onboarding.OnboardingResidentActivity"
+            android:name="com.hostel.app.presentation.auth.OnboardingResidentActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
         <activity
-            android:name="com.hostel.app.ui.onboarding.OnboardingNotificationsActivity"
+            android:name="com.hostel.app.presentation.auth.OnboardingNotificationsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
         <activity
-            android:name="com.hostel.app.ui.auth.LoginActivity"
+            android:name="com.hostel.app.presentation.auth.RoleSelectionActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
         <activity
-            android:name="com.hostel.app.ui.role.RoleSelectionActivity"
+            android:name="com.hostel.app.presentation.auth.LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.auth.MobileLoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.auth.OtpVerificationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.auth.LoginSuccessActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.auth.OwnerRegistrationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.property.PropertyLocationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.property.PropertyAddressActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.property.PropertyDocumentsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
