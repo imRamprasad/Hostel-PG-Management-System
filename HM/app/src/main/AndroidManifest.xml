@@ -64,6 +64,11 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />
         <activity
+            android:name="com.hostel.app.presentation.auth.RegistrationSuccessActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
             android:name="com.hostel.app.presentation.auth.OwnerRegistrationActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -80,6 +85,11 @@
             android:theme="@style/Theme.HostalManagemet" />
         <activity
             android:name="com.hostel.app.presentation.property.PropertyDocumentsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.HostalManagemet" />
+        <activity
+            android:name="com.hostel.app.presentation.property.PropertyReviewActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.HostalManagemet" />

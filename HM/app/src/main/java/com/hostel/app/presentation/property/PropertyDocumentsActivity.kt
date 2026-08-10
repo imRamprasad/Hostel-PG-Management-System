@@ -27,11 +27,9 @@ class PropertyDocumentsActivity : AppCompatActivity() {
         }
 
         btnNext.setOnClickListener {
-            // For now, proceed to Final Success / Dashboard
-            val intent = Intent(this, MainActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            // For now, proceed to Review screen
+            val intent = Intent(this, PropertyReviewActivity::class.java)
             startActivity(intent)
-            finish()
         }
     }
 
